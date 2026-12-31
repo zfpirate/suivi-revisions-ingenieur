@@ -85,7 +85,7 @@ subjects.forEach(s=>{const o=node('option','',s.name);o.value=s.id;$('subjectInp
 $('editForm').onsubmit=e=>{e.preventDefault();const name=$('taskInput').value.trim();if(!name)return;const subject=$('subjectInput').value,status=$('statusInput').value;if(editing){const t=state.tasks.find(x=>x.id===editing);if(t)Object.assign(t,{name,subject,status});}else state.tasks.push({id:uid(),name,subject,status,note:'',custom:true});$('editDialog').close();save();if(view!=='all'&&view!==subject)view=subject;$('search').value='';$('filter').value='all';render();toast('Chapitre enregistré');};
 $('journalForm').onsubmit=e=>{e.preventDefault();const title=$('sessionTitle').value.trim();if(!title)return;state.journal.push({id:uid(),date:$('sessionDate').value,title,minutes:Number($('sessionMinutes').value),note:$('sessionNote').value});$('journalDialog').close();save();renderJournal();toast('Séance enregistrée');};
 $('addBtn').onclick=()=>view==='journal'?openJournal():openEdit();$('journalAdd').onclick=openJournal;document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());$('search').oninput=renderGroups;$('filter').onchange=renderGroups;$('mobileNav').onchange=e=>navigate(e.target.value);
-const siteUrl='https://zfpirate.github.io/cap-uliege/';
+const siteUrl='https://zfpirate.github.io/carnet-ingenieur/';
 function validUser(s){return typeof s==='string'&&/^[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?$/i.test(s)&&!s.includes('--');}
 const urlUser=new URLSearchParams(location.search).get('user')||'';
 let githubUser=validUser(urlUser)?urlUser:'',pendingRestore=null,saveAttempt=0,requestedAction=null;
