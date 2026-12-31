@@ -24,6 +24,11 @@ public class MainActivity extends Activity {
         export.setText("Exporter"); imp.setText("Importer");
         tools.addView(export,new LinearLayout.LayoutParams(0,-2,1));
         tools.addView(imp,new LinearLayout.LayoutParams(0,-2,1));
+        Button update=new Button(this);
+        update.setText("Mises à jour");
+        tools.addView(update,new LinearLayout.LayoutParams(0,-2,1));
+        update.setOnClickListener(v -> startActivity(new Intent(Intent.ACTION_VIEW,
+            Uri.parse("https://github.com/zfpirate/carnet-ingenieur/releases/latest"))));
         layout.addView(tools);
         web=new WebView(this);
         web.getSettings().setJavaScriptEnabled(true);

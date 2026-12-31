@@ -5,6 +5,8 @@ Deux applications de révision hors ligne avec 104 chapitres, notes, statuts et 
 - Windows utilise Tkinter et enregistre automatiquement dans le dossier utilisateur de Windows.
 - Android utilise une activité Java et une interface WebView embarquée. Le carnet est conservé dans les données locales de l’application.
 - Les fichiers JSON exportés sont interchangeables entre les deux applications. La synchronisation automatique entre appareils n’est pas incluse.
+- Chaque chapitre possède une synthèse modifiable séparément des notes.
+- Le bouton de mise à jour ouvre la dernière release GitHub. L’installation reste manuelle.
 
 ## Windows
 

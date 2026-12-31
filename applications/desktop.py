@@ -57,9 +57,20 @@ def edit(*_):
     def save():t['note']=txt.get('1.0','end-1c');persist();win.destroy()
     ttk.Button(win,text='Enregistrer les notes',command=save).pack(pady=10)
 tree.bind('<Double-1>',edit);choice.trace_add('write',refresh);filt.trace_add('write',refresh)
+def synthesis():
+    t=selected()
+    if not t:return
+    win=tk.Toplevel(root);win.title('Synthèse — '+t['name']);win.geometry('560x380')
+    ttk.Label(win,text=t['name'],wraplength=510,padding=12).pack(fill='x')
+    txt=tk.Text(win,wrap='word');txt.pack(fill='both',expand=True,padx=12)
+    txt.insert('1.0',t.get('synthesis',''))
+    def save():
+        t['synthesis']=txt.get('1.0','end-1c');persist();win.destroy()
+    ttk.Button(win,text='Enregistrer la synthèse',command=save).pack(pady=10)
 actions=ttk.Frame(root,padding=12);actions.pack(fill='x')
 for st,label in names.items():ttk.Button(actions,text=label,command=lambda s=st:status(s)).pack(side='left',padx=2)
 ttk.Button(actions,text='Notes',command=edit).pack(side='left',padx=3)
+ttk.Button(actions,text='Synthèse',command=synthesis).pack(side='left',padx=3)
 def add():
     name=simpledialog.askstring('Nouveau chapitre','Nom du chapitre',parent=root)
     if not name:return
@@ -99,5 +110,6 @@ def journal():
         persist();show()
     ttk.Button(win,text='+ Séance',command=new).pack(pady=8);show()
 foot=ttk.Frame(root,padding=(12,0,12,12));foot.pack(fill='x')
-for text,fn in [('Journal',journal),('Exporter',export),('Importer',load)]:ttk.Button(foot,text=text,command=fn).pack(side='left',padx=3)
+import webbrowser
+for text,fn in [('Journal',journal),('Exporter',export),('Importer',load),('Dernière version',lambda:webbrowser.open('https://github.com/zfpirate/carnet-ingenieur/releases/latest'))]:ttk.Button(foot,text=text,command=fn).pack(side='left',padx=3)
 refresh();root.mainloop()
