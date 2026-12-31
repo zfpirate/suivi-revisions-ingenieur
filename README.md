@@ -14,8 +14,8 @@ Le programme de mathématiques de cet examen est commun aux facultés concernée
 ## Utiliser le carnet
 
 - [Ouvrir la version web](https://zfpirate.github.io/suivi-revisions-ingenieur/)
-- [Télécharger la version Windows](https://github.com/zfpirate/suivi-revisions-ingenieur/releases/tag/v1.2.0)
-- [Télécharger la version Android](https://github.com/zfpirate/suivi-revisions-ingenieur/releases/tag/v1.2.0)
+- [Télécharger la version Windows](https://github.com/zfpirate/suivi-revisions-ingenieur/releases/tag/v1.3.0)
+- [Télécharger la version Android](https://github.com/zfpirate/suivi-revisions-ingenieur/releases/tag/v1.3.0)
 
 Les applications Windows et Android fonctionnent hors ligne et enregistrent les modifications sur l’appareil. Pour transférer le carnet, utilise **Exporter** sur le premier appareil puis **Importer** sur le second. La synchronisation automatique entre appareils n’est pas incluse.
 
