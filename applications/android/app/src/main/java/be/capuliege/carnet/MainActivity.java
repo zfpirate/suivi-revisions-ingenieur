@@ -21,10 +21,14 @@ public class MainActivity extends Activity {
         layout.setOrientation(LinearLayout.VERTICAL);
         LinearLayout tools=new LinearLayout(this);
         Button export=new Button(this), imp=new Button(this);
+        int blue=android.graphics.Color.parseColor("#245cce");
+        export.setTextColor(blue); imp.setTextColor(blue);
+        tools.setBackgroundColor(android.graphics.Color.parseColor("#e6efff"));
         export.setText("Exporter"); imp.setText("Importer");
         tools.addView(export,new LinearLayout.LayoutParams(0,-2,1));
         tools.addView(imp,new LinearLayout.LayoutParams(0,-2,1));
         Button update=new Button(this);
+        update.setTextColor(blue);
         update.setText("Mises à jour");
         tools.addView(update,new LinearLayout.LayoutParams(0,-2,1));
         update.setOnClickListener(v -> startActivity(new Intent(Intent.ACTION_VIEW,
