@@ -8,6 +8,7 @@ Deux applications de révision hors ligne avec 104 chapitres, notes, statuts et 
 - Chaque chapitre possède une synthèse modifiable séparément des notes.
 - Le bouton de mise à jour ouvre la dernière release GitHub. L’installation reste manuelle.
 - Le tableau de bord bleu adapte sa disposition aux écrans mobiles et aux fenêtres larges. Les compteurs et l’anneau affichent la progression.
+- La rubrique Mes synthèses classe les fiches par matière et chapitre. Chaque fiche accepte du texte et jusqu’à six images compressées, avec une limite totale de stockage pour le carnet.
 
 ## Windows
 

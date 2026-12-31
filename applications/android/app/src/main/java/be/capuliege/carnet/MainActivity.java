@@ -6,6 +6,8 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.webkit.WebChromeClient;
+import android.webkit.ValueCallback;
 import android.widget.*;
 import org.json.JSONObject;
 import org.json.JSONTokener;
@@ -15,6 +17,7 @@ import java.nio.charset.StandardCharsets;
 public class MainActivity extends Activity {
     WebView web;
     String pending;
+    ValueCallback<Uri[]> fileCallback;
     @Override public void onCreate(Bundle b) {
         super.onCreate(b);
         LinearLayout layout=new LinearLayout(this);
@@ -38,6 +41,16 @@ public class MainActivity extends Activity {
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setDomStorageEnabled(true);
         web.setWebViewClient(new WebViewClient());
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback,
+                    FileChooserParams params) {
+                if(fileCallback!=null)fileCallback.onReceiveValue(null);
+                fileCallback=callback;
+                try { startActivityForResult(params.createIntent(),3); }
+                catch(Exception e){fileCallback=null;callback.onReceiveValue(null);}
+                return true;
+            }
+        });
         layout.addView(web,new LinearLayout.LayoutParams(-1,0,1));
         setContentView(layout);
         web.loadUrl("file:///android_asset/index.html");
@@ -57,6 +70,10 @@ public class MainActivity extends Activity {
     void toast(String s){Toast.makeText(this,s,Toast.LENGTH_LONG).show();}
     @Override protected void onActivityResult(int req,int res,Intent i){
         super.onActivityResult(req,res,i);
+        if(req==3){
+            if(fileCallback!=null){fileCallback.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(res,i));fileCallback=null;}
+            return;
+        }
         if(res!=RESULT_OK||i==null||i.getData()==null)return;
         Uri u=i.getData();
         try {
