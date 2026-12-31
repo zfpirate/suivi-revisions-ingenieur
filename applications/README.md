@@ -1,4 +1,4 @@
-# Carnet Ingénieur — Applications
+# Suivi Révisions Ingénieur — Applications
 
 Deux applications de révision hors ligne avec 104 chapitres, notes, statuts et journal.
 
@@ -14,10 +14,10 @@ Avec Python et PyInstaller installés, depuis ce dossier sous Windows :
 
 ```powershell
 python -m pip install pyinstaller
-python -m PyInstaller --onefile --windowed --name CapULiege --add-data "initial.json;." --add-data "subjects.json;." desktop.py
+python -m PyInstaller --onefile --windowed --name SuiviRevisionsIngenieur --add-data "initial.json;." --add-data "subjects.json;." desktop.py
 ```
 
-Le programme se trouve dans `dist/CapULiege.exe`.
+Le programme se trouve dans `dist/SuiviRevisionsIngenieur.exe`.
 
 ## Android
 

@@ -14,12 +14,12 @@ def persist():
     tmp=savefile.with_suffix('.tmp')
     tmp.write_text(json.dumps(data,ensure_ascii=False),encoding='utf-8')
     tmp.replace(savefile)
-root=tk.Tk();root.title('Cap ULiège — Carnet');root.geometry('940x690');root.minsize(700,480)
+root=tk.Tk();root.title('Suivi Révisions Ingénieur');root.geometry('940x690');root.minsize(700,480)
 style=ttk.Style();style.theme_use('clam')
 style.configure('TButton',padding=7)
 style.configure('Title.TLabel',font=('Segoe UI',23,'bold'),foreground='#176855')
 header=ttk.Frame(root,padding=16);header.pack(fill='x')
-ttk.Label(header,text='Cap ULiège',style='Title.TLabel').pack(side='left')
+ttk.Label(header,text='Suivi Révisions Ingénieur',style='Title.TLabel').pack(side='left')
 progress=ttk.Label(header);progress.pack(side='right')
 bar=ttk.Frame(root,padding=(16,0,16,10));bar.pack(fill='x')
 names={'todo':'À faire','doing':'En cours','review':'À revoir','done':'Terminé'}
@@ -111,5 +111,5 @@ def journal():
     ttk.Button(win,text='+ Séance',command=new).pack(pady=8);show()
 foot=ttk.Frame(root,padding=(12,0,12,12));foot.pack(fill='x')
 import webbrowser
-for text,fn in [('Journal',journal),('Exporter',export),('Importer',load),('Dernière version',lambda:webbrowser.open('https://github.com/zfpirate/carnet-ingenieur/releases/latest'))]:ttk.Button(foot,text=text,command=fn).pack(side='left',padx=3)
+for text,fn in [('Journal',journal),('Exporter',export),('Importer',load),('Dernière version',lambda:webbrowser.open('https://github.com/zfpirate/suivi-revisions-ingenieur/releases/latest'))]:ttk.Button(foot,text=text,command=fn).pack(side='left',padx=3)
 refresh();root.mainloop()

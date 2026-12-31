@@ -28,7 +28,7 @@ public class MainActivity extends Activity {
         update.setText("Mises à jour");
         tools.addView(update,new LinearLayout.LayoutParams(0,-2,1));
         update.setOnClickListener(v -> startActivity(new Intent(Intent.ACTION_VIEW,
-            Uri.parse("https://github.com/zfpirate/carnet-ingenieur/releases/latest"))));
+            Uri.parse("https://github.com/zfpirate/suivi-revisions-ingenieur/releases/latest"))));
         layout.addView(tools);
         web=new WebView(this);
         web.getSettings().setJavaScriptEnabled(true);
